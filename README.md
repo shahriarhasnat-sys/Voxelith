@@ -16,6 +16,17 @@ cmake --build build --config Release --parallel 4
 .\build\Release\PixelGrid.exe
 ~~~
 
+**Windows (MSYS2 UCRT64)** — In an MSYS2 UCRT64 shell, install GCC, CMake and Ninja, then run from the repository root:
+
+~~~sh
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+./build/PixelGrid.exe
+~~~
+
+Use a fresh build directory when switching generators.
+
 **Linux / macOS** — Use a desktop session with CMake, Make and GCC or Clang. On Ubuntu install build-essential, cmake and libx11-dev before configuring. On macOS use Xcode Command Line Tools and CMake.
 
 ~~~sh
